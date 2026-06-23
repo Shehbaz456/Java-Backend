@@ -1,4 +1,4 @@
-package java01;
+// package java01;
 // import java.util.Calendar;
 
 // public class hello {
@@ -506,17 +506,288 @@ package java01;
 // }
 
 
-class Car {
-    public void playMusic(){
-      System.out.println("play music");
-    }
-  
-}
+
+// abstarct class
+
+// abstract class Car {
+//   public abstract void drive();
+//   public abstract void fly();
+//   public void playMusic(){
+//     System.out.println("play music");
+//   }
+// }
+
+// // note need to have all abstrat method in WagonR 
+// abstract class WagonR extends Car  {
+//   public void drive(){
+//     System.out.println("Driving");
+//   }
+// }
+
+// class updatedWegnoR extends WagonR {           // concrete class 
+//   public void fly() {
+//     throw new UnsupportedOperationException("Unimplemented method 'fly'");
+//   }  
+// }
+
+// public class Demo {
+//   public static void main(String a[]) {
+//     Car obj = new updatedWegnoR();
+//     obj.drive();
+//     obj.fly();
+//     obj.playMusic();
+//   }
+// }
 
 
 
+
+
+
+
+
+// // inner Class. 
+// class A {
+//     public void show(){
+//         System.out.println("A hello");
+//     }
+// }
+
+// public class Demo {
+//   public static void main(String a[]) {
+
+//     A obj = new A(){
+//         // anonimus class 
+//         public void show(){
+//             System.out.println("new Hello");  
+//         }
+//     };
+//     obj.show();
+//   }
+// }
+
+
+
+
+
+
+
+// inner Class , abstarct. 
+// abstract class A {
+//     abstract void show();
+// }
+
+// public class Demo {
+//   public static void main(String a[]) {
+
+//     A obj = new A(){
+//         // anonimus class 
+//         public void show(){
+//             System.out.println("new Hello");  
+//         }
+//     };
+//     obj.show();
+//   }
+// }
+
+
+
+
+
+
+// // interface 
+// interface A {
+//     // final and static variable
+//     int age = 44;
+//     String area = "Mumbai";
+//     void show();
+//     void config();
+// }
+// interface X{
+//     void run();
+// }
+// interface Y extends X{
+
+// }
+
+// class B implements A,Y{
+//     public void show(){
+//         System.out.println("Helo");
+//     }
+//     public void config(){
+//         System.out.println("config");
+//     }
+//     public void run(){
+//         System.out.println("hello");
+//     }
+// }
+
+// public class Demo {
+//   public static void main(String a[]) {
+//       A obj = new B();
+//       obj.show();
+//       obj.config();
+
+//       X obj1 = new B();
+//       obj1.run();
+
+//       System.out.println(A.area);
+   
+//   }
+// }
+
+
+
+
+
+
+
+
+
+// // interface 
+// interface Computer{
+//     void Code();
+// }
+// class Desktop implements Computer {
+//     public void Code(){
+//         System.out.println("code compile run Desktop");
+//     }
+
+// }
+// class Laptop implements Computer {
+//     public void Code(){
+//         System.out.println("code compile Laptop");
+//     }
+// }
+// class developer{
+//     public void DeveApp(Computer div){
+//     div.Code();
+//     }
+
+// }
+
+// public class Demo {
+//   public static void main(String a[]) {
+//     Computer lap = new Laptop();
+//     Computer desk = new Desktop();
+
+//     developer shehbaaz = new developer();
+//     shehbaaz.DeveApp(desk);
+//   }
+// }
+
+
+
+// // Enums
+// enum Status{
+//     Hold,Pending,Inprogress,Completed
+// };
+
+// public class Demo {
+//   public static void main(String a[]) {
+// //    Status ss =  Status.Hold;
+// //    System.out.println(ss.toString());
+
+//     // Status[] ss =  Status.values();
+//     // for(Status sst : ss){
+//     //     System.out.println(sst +" " + sst.ordinal());
+//     // }
+
+
+//     Status s = Status.Pending;
+//     if(s == Status.Completed){
+//         System.out.println("Complted task well done");
+//     }
+//   }
+// }
+
+
+
+
+
+
+
+// // Enums
+// enum Laptop{
+//   Mackbook(2000),ThinkPad(1000),XSP,AsusTUF(2000);
+
+//   private int price;
+    
+//   private Laptop() {
+//     price = 500;
+//   }
+//   private Laptop(int price) {
+//     this.price = price;
+//     System.out.println("IN laptop" + this.name());
+//   }
+//   public int getPrice() {
+//     return price;
+//   }
+//   public void setPrice(int price) {
+//     this.price = price;
+//   }
+
+// };
+
+// public class Demo {
+//   public static void main(String a[]) {
+//    Laptop lap = Laptop.Mackbook;
+//    lap.setPrice(50000);
+//   //  System.out.println(" laptop "+lap +" Price " + lap.getPrice());
+
+//   for(Laptop lap : Laptop.values()){
+//     System.out.println("Laptop : "+ lap +"   Price : " + lap.getPrice());
+//   }
+
+//   }
+// }
+
+
+
+
+
+
+
+
+
+
+
+
+// anotation
+// class A{
+//   public void show(){
+//     System.out.println("In A class");
+//   }
+// };
+// class B extends A{
+//   @Override
+//   public void show(){
+//     System.out.println("In A class");
+//   }
+// };
+// public class Demo {
+//   public static void main(String a[]) {
+
+//   }
+// }
+
+
+
+
+interface A{
+  void show();
+};
+class B implements A{
+  public void show(){
+    System.out.println("In B class");
+  }
+};
 public class Demo {
   public static void main(String a[]) {
-  
+    A obj = new B();
+
+    obj.show();
   }
 }
+
+
