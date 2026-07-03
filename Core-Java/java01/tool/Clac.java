@@ -1,4 +1,4 @@
-package java01.tool;
+// package java01.tool;
 
 public class Clac {
     public int add(int a,int b){

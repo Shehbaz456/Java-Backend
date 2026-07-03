@@ -774,20 +774,147 @@
 
 
 
-interface A{
-  void show();
-};
-class B implements A{
-  public void show(){
-    System.out.println("In B class");
-  }
-};
-public class Demo {
-  public static void main(String a[]) {
-    A obj = new B();
+// interface A{
+//   void show();
+// };
+// class B implements A{
+//   public void show(){
+//     System.out.println("In B class");
+//   }
+// };
+// public class Demo {
+//   public static void main(String a[]) {
+//     A obj = new B();
 
-    obj.show();
-  }
-}
+//     obj.show();
+//   }
+// }
 
 
+
+// // Lambda Expression. 
+
+// @FunctionalInterface
+// interface A {
+//   void show();
+//   // void show1();
+// }
+
+// public class Demo {
+//   public static void main(String[] args) {
+//     A obj = ()->System.out.println("In show of A");
+//     obj.show();
+//   }
+// }
+
+
+
+
+// class ShehbazExcepton extends Exception{
+//   public ShehbazExcepton(String string){
+//     super(string);
+//   } 
+// }
+
+// public class Demo {
+//   public static void main(String[] args) {
+//     int i = 0;
+//     int j=0;
+//     try {
+//       // j=14/i;
+//       if(j==0){
+//         throw new ShehbazExcepton("issue occure");
+//       }
+//     } catch (ArithmeticException e){
+//       System.out.println("some went wrong Arthmatic" + e);
+//     }
+//     catch (ShehbazExcepton e) {
+//       System.out.println(e.getMessage());
+//     }
+//     catch (Exception e) {
+//       System.out.println("something went wrong Exception" + e);
+//     }
+//     System.out.println( "value of j : " + j);
+//   }
+// }
+
+
+
+// class A {
+//   public void Show() throws ClassNotFoundException {
+//     System.out.println("hello");
+//     Class.forName("Dem");
+//     // try {
+//       //   Class.forName("Dem");
+//     // } catch (ClassNotFoundException e) {
+//     //   System.out.println("Class Not Found Exception " + e.getMessage());
+//     // }
+//   }
+// }
+
+// public class Demo {
+//   public static void main(String[] args) {
+//     A obj = new A();
+
+//     try {
+//       obj.Show();
+//     } catch (ClassNotFoundException e) {
+//       e.printStackTrace();
+//     }
+//   }
+// }
+
+// // import java.io.BufferedReader; 
+// import java.io.IOException;
+// // import java.io.InputStreamReader;
+// import java.util.Scanner;
+
+// public class Demo{
+//   public static void main(String[] a) throws IOException, ClassNotFoundException{
+//     System.out.println("enter a number");
+
+//   //   InputStreamReader in = new InputStreamReader(System.in);
+//   //   BufferedReader bf = new BufferedReader(in);
+//   // //  int num = System.in.read();
+//   // //   System.out.println(num);
+//   //   int num = Integer.parseInt(bf.readLine());
+//   //   System.out.println(num);
+
+//   //   bf.close();
+//     // Class.forName("demo");  
+
+//     Scanner sc = new Scanner(System.in);
+//     long num = sc.nextLong();
+//     System.out.println(num);
+
+//   }
+// }
+
+
+
+// import java.io.BufferedReader;
+// import java.io.IOException;
+// // import java.io.InputStream;
+// import java.io.InputStreamReader;
+
+// class Demo{
+//   public static void main(String[] args) throws IOException , NullPointerException {
+//     int num = 0;
+//     // BufferedReader bf = null;
+//     // try {
+//     //   bf = new BufferedReader(new InputStreamReader(System.in));  
+//     //   System.out.print("Enter a number : ");
+//     //   num = Integer.parseInt(bf.readLine());
+//     //   System.out.println(num);
+//     // } catch (Exception e) {
+//     //   System.out.println(e.getMessage());
+//     // } finally{
+//     //  bf.close();  
+//     // }
+//     try(BufferedReader bf = new BufferedReader(new InputStreamReader(System.in)) ) {
+//       System.out.print("Enter a number : ");
+//       num = Integer.parseInt(bf.readLine());
+//       System.out.println(num);
+//     }
+//   }   
+// }

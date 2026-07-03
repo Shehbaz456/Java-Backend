@@ -1,5 +1,4 @@
 
-
 // import java.util.Scanner;
 
 // public class Demo {
@@ -17,7 +16,6 @@
 //     } 
 //   }
 // }
-
 
 // public class Demo {
 //   public static void main(String a[]) {
@@ -54,8 +52,6 @@
 //   }
 // }
 
-
-
 // Reverse the array in place.
 // public class Demo {
 //   public static void main(String a[]) {
@@ -74,12 +70,10 @@
 //     }
 //     for(int val : arr1){
 //       System.out.print( val +" " );   
-       
+
 //     }
 //   };
 // }
-
-
 
 // public static boolean isSorted(array){
 //     if (array == null || array.length <= 1) {
@@ -100,7 +94,6 @@
 //     return increasing || decreasing;
 // }
 
-
 // public class Demo {
 //   public static void main(String a[]) {
 //    int arr[] = new int[]{2,4,7,8};  
@@ -109,10 +102,6 @@
 
 //   };
 // }
-
-
-
-
 
 // public class Demo {
 //   public static void main(String a[]) {
@@ -134,9 +123,6 @@
 //     System.out.println("second max " + secondMax);
 //   };
 // }
-
-
-
 
 // Move all zeros to the end.
 
@@ -162,9 +148,6 @@
 //   };
 // }
 
-
-
-
 // // Remove duplicates from a sorted array.
 // import java.util.Arrays;
 // public class Demo {
@@ -185,7 +168,75 @@
 //   };
 // }
 
+import java.util.Arrays;
 
+public class BITDSA {
+    public static boolean isPalindrome(String str) {
+        // Handle null or empty string boundary cases
+        if (str == null || str.isEmpty()) {
+            return true;
+        }
+        str = str.toLowerCase();
 
+        int i = 0;
+        int j = str.length() - 1;
+        while (i < j) {
+            char leftChar = str.charAt(i);
+            char RightChar = str.charAt(j);
 
+            if (Character.toLowerCase(leftChar) != Character.toLowerCase(RightChar)) {
+                return false;
+            }
+            i++;
+            j--;
+        }
+        return true;
+    }
 
+    public static void main(String[] args) {
+        // String str = "Shehbaz";
+        // String[] arr = str.split(" ");
+        // System.out.print(Arrays.toString(arr));
+
+        // for (int i = 0; i < str.length(); i++) {
+        // System.out.print(str.charAt(i));
+        // }
+
+        // String revstr = "";
+        // for (int i = str.length() - 1; i >= 0; i--) {
+        // revstr = revstr + str.charAt(i);
+        // }
+        // System.out.println(revstr);
+
+        // char[] arr = str.toCharArray();
+        // System.out.println(Arrays.toString(arr));
+        // int i=0;
+        // int j=arr.length - 1;
+        // while (i<j) {
+        // // swap
+        // char temp = arr[i];
+        // arr[i] = arr[j] ;
+        // arr[j] = temp;
+        // i++;j--;
+        // }
+        // String revstr = new String(arr);
+        // System.out.println(revstr);
+
+        // // count vowel in a string;
+        // String str = "Shehbaz";
+        // String vowels = "aeiouAEIOU";
+        // int vowelCount = 0;
+        // for (int i = 0; i < str.length(); i++) {
+        // if(vowels.indexOf(str.charAt(i))!= -1){
+        // vowelCount++;
+        // }
+        // }
+        // System.out.println(vowelCount);
+
+        // check string is Palindrome or Not;
+        String str = "NooN";
+
+        System.out.println(checkPalindrome(str));
+
+    }
+}

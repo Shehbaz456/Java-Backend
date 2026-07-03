@@ -1,4 +1,4 @@
-package java01.tool;
+// package java01.tool;
 
 public class AdvClac extends Clac {
     public int multi(int a,int b){
