@@ -468,307 +468,542 @@
 //     }   
 // }
 
+// import java.util.Arrays;
+
+// class Engine {
+//    int horsePower;
+//    String fuelType;
+
+//    public Engine(int horsePower, String fuelType) {
+//       this.horsePower = horsePower;
+//       this.fuelType = fuelType;
+//    }
+
+//    @Override
+//    public String toString() {
+//       return "Engine [horsePower=" + horsePower + ", fuelType=" + fuelType + "]";
+//    }
+
+// }
+
+// class Owner {
+//    int ownerId;
+//    String ownerName;
+
+//    public Owner(int ownerId, String ownerName) {
+//       this.ownerId = ownerId;
+//       this.ownerName = ownerName;
+//    }
+
+//    @Override
+//    public String toString() {
+//       return "[ID=" + ownerId + ", Name=" + ownerName + "]";
+//    }
+// }
+
+// class Vehicle {
+//    int vehicleId;
+//    String brand;
+//    int pricePerDay;
+//    Engine engine;
+//    Owner owner;
+
+//    // Default constructor
+//    public Vehicle() {
+//       System.out.println("Default constructor");
+//    }
+
+//    // Parameterized constructor
+//    public Vehicle(int vehicleId, String brand, int pricePerDay) {
+//       this(vehicleId,brand,pricePerDay,null, null);
+//    }
+
+//    public Vehicle(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner) {
+//       this.vehicleId = vehicleId;
+//       this.brand = brand;
+//       this.pricePerDay = pricePerDay;
+//       this.engine = engine;
+//       this.owner = owner;
+//    }
+
+//    public Vehicle(Vehicle other) {
+//       this.vehicleId = other.vehicleId;
+//       this.brand = other.brand;
+//       this.pricePerDay = other.pricePerDay;
+//       this.engine = new Engine( other.engine.horsePower, other.engine.fuelType );
+//       this.owner = new Owner( other.owner.ownerId, other.owner.ownerName );
+//    }
+
+//    public int calculateRental(int days) {
+//       return pricePerDay * days;
+//    }
+
+//    public String display() {
+//       return "Vehicle [vehicleId=" + vehicleId + ", brand=" + brand + ", pricePerDay=" + pricePerDay + ", engine="
+//             + engine
+//             + ", owner=" + owner + "]";
+//    }
+
+//    @Override
+//    public String toString() {
+//       return "Vehicle [vehicleId=" + vehicleId + ", brand=" + brand + ", pricePerDay=" + pricePerDay + ", engine="
+//             + engine
+//             + ", owner=" + owner + "]";
+//    }
+
+// }
+
+// class Car extends Vehicle {
+//    int numberOfDoors;
+//    boolean automatic;
+
+//    public Car(int numberOfDoors, boolean automatic) {
+//       this.numberOfDoors = numberOfDoors;
+//       this.automatic = automatic;
+//    }
+
+//    public Car(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner, int numberOfDoors,
+//          boolean automatic) {
+//       super(vehicleId, brand, pricePerDay, engine, owner); // Calls Vehicle constructor
+//       this.numberOfDoors = numberOfDoors;
+//       this.automatic = automatic;
+//    }
+
+//    public Car(Vehicle other, int numberOfDoors, boolean automatic) {
+//       super(other);
+//       this.numberOfDoors = numberOfDoors;
+//       this.automatic = automatic;
+//    }
+
+//    @Override
+//    public String toString() {
+//       return "Car [ID=" + vehicleId + ", Brand=" + brand + ", Price/Day=" + pricePerDay + ", Doors=" + numberOfDoors
+//             + ", Auto=" + automatic + ", Engine=" + engine + ", Owner=" + owner + "]";
+//    }
+// }
+
+// class SportsCar extends Car {
+//    int topSpeed;
+
+//    // super
+//    public SportsCar(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner, int numberOfDoors,
+//          boolean automatic, int topSpeed) {
+//       super(vehicleId, brand, pricePerDay, engine, owner, numberOfDoors, automatic);
+//       this.topSpeed = topSpeed;
+//    }
+
+//    // public SportsCar(int topSpeed) {
+//    // this.topSpeed = topSpeed;
+//    // }
+
+//    @Override
+//    public String toString() {
+//       return "SportsCar [ID=" + vehicleId + ", Brand=" + brand + ", Price/Day=" + pricePerDay + ", TopSpeed=" + topSpeed
+//             + "km/h, Engine=" + engine + ", Owner=" + owner + "]";
+//    }
+// }
+
+// class VehicleService {
+//    private Vehicle[] store;
+//    private int currentCount = 0;
+
+//    public VehicleService(Vehicle[] store) {
+//       this.store = store;
+//    }
+
+//    public String addVehicle(Vehicle vehicle) {
+//       if (currentCount >= store.length) {
+//          return "Error: Storage capacity full!";
+//       }
+//       store[currentCount] = vehicle;
+//       currentCount++;
+//       return "Success: Added " + vehicle.getClass().getSimpleName() + " (" + vehicle.brand + ")";
+//    }
+
+//    @Override
+//    public String toString() {
+//       return "VehicleService [store=" + Arrays.toString(store) + ", currentCount=" + currentCount + "]";
+//    }
+
+//    public void printVehicles() {
+//       System.out.println("VehicleService [store=" + Arrays.toString(store) + ", currentCount=" + currentCount + "]");
+//    }
+
+//    public Vehicle findMostExpensive() {
+//       int mostExpensive = 0;
+//       Vehicle obj1 = null;
+//       for (Vehicle prtstore : store) {
+//          if (prtstore != null) {
+//             if (prtstore.pricePerDay > mostExpensive) {
+//                mostExpensive = prtstore.pricePerDay;
+//                obj1 = prtstore;
+//             }
+//          }
+//       }
+//       System.out.println("Most Expensive Car : " + obj1);
+//       return obj1;
+//    }
+
+//    public Vehicle findCheapest() {
+//       int minExpensive = Integer.MAX_VALUE;
+//       Vehicle obj1 = null;
+//       for (Vehicle prtstore : store) {
+//          if (prtstore != null) {
+//             if (prtstore.pricePerDay < minExpensive) {
+//                minExpensive = prtstore.pricePerDay;
+//                obj1 = prtstore;
+//             }
+//          }
+//       }
+//       System.out.println("Most Cheapest Car : " + obj1);
+//       // Null-safe print statement in case the array was completely empty
+//       if (obj1 != null) {
+//          System.out.println("Cheapest Vehicle: " + obj1);
+//       } else {
+//          System.out.println("No vehicles found in storage.");
+//       }
+//       return obj1;
+//    }
+
+//    public int averageRentalPrice() {
+//       if (currentCount == 0)
+//          return 0;
+//       int totalPrice = 0;
+//       for (Vehicle prtstore : store) {
+//          if (prtstore != null) {
+//             totalPrice += prtstore.pricePerDay;
+//          }
+//       }
+//       return totalPrice / currentCount;
+//    }
+
+//    @SuppressWarnings("null")
+//    public Vehicle[] searchByBrand(String Brand) {
+//       Vehicle[] brandList = new Vehicle[store.length];
+//       int i = 0;
+//       for (Vehicle prtstore : store) {
+//          if (prtstore != null) {
+//             if (prtstore.brand.equalsIgnoreCase(Brand)) {
+//                brandList[i] = prtstore;
+//                i++;
+//             }
+//          }
+//       }
+//       return brandList;
+//    }
+
+//    public Vehicle[] searchByOwner(String ownerName) {
+//       Vehicle[] ownerMatches = new Vehicle[store.length];
+//       int i = 0;
+//       for (Vehicle prtstore : store) {
+//          // Look inside the embedded Owner object safely
+//          if (prtstore != null && prtstore.owner != null) {
+//             if (prtstore.owner.ownerName.equalsIgnoreCase(ownerName)) {
+//                ownerMatches[i] = prtstore;
+//                i++;
+//             }
+//          }
+//       }
+//       return ownerMatches;
+//    }
+
+//     public int countAutomaticCars() {
+//    int count = 0;
+//    for (Vehicle prtstore : store) {
+//       // 1. Check if the object is actually a Car (or a SportsCar subclass)
+//       if (prtstore instanceof Car) {
+//          // 2. Explicitly cast the generic Vehicle pointer down to a Car object
+//          Car myCar = (Car) prtstore;
+//          if (myCar.automatic) {
+//             count++;
+//          }
+//       }
+//    }
+//    return count;
+// }
+// }
+
+// class Oopsme {
+//    public static void main(String[] args) {
+//       Vehicle[] vehicles = new Vehicle[10];
+//       VehicleService service = new VehicleService(vehicles);
+
+//       // vehicles[0] = new Vehicle(1122,"BMW",50000, horsePower, engine, Owner owner);
+//       System.out.println(
+//             service.addVehicle(new Vehicle(101, "BMW", 5000, new Engine(300, "Petrol"), new Owner(1, "Shehbaz"))));
+//       System.out.println(
+//             service.addVehicle(new Car(102, "Audi", 6000, new Engine(250, "Diesel"), new Owner(2, "Sonu"), 4, true)));
+//       System.out.println(service.addVehicle(
+//             new SportsCar(103, "Ferrari", 15000, new Engine(700, "Petrol"), new Owner(3, "Salman"), 2, false, 320)));
+//       System.out.println(
+//             service.addVehicle(new Vehicle(104, "BMW", 15000, new Engine(3000, "Petrol"), new Owner(1, "Amit Rao"))));
+//       System.out.println(service
+//             .addVehicle(new Vehicle(105, "BMW", 55000, new Engine(3000, "Petrol"), new Owner(1, "Shehbaz Khan"))));
+
+//       Vehicle ss = service.findMostExpensive();
+//       System.out.println(ss);
+//       int avgCost = service.averageRentalPrice();
+//       System.out.println(avgCost);
+
+//       System.out.println("Search By Brand ");
+
+//       Vehicle[] searchBrandList = service.searchByBrand("BMW");
+//       // System.out.println(" OKK : " + searchBrandList);
+
+//       for (Vehicle obj : searchBrandList) {
+//          if (obj != null) {
+//             System.out.println("Found match: " + obj);
+//          }
+//       }
+
+//       System.out.println("\n--- Stored Vehicles Info ---");
+//       for (Vehicle v : vehicles) {
+//          if (v != null) {
+//             System.out.println(v); // Polymorphism displays the correct customized string per child class
+//          }
+//       }
+//    }
+// }
 
 
-import java.util.Arrays;
-
-class Engine {
-   int horsePower;
-   String fuelType;
-
-   public Engine(int horsePower, String fuelType) {
-      this.horsePower = horsePower;
-      this.fuelType = fuelType;
-   }
-
-   @Override
-   public String toString() {
-      return "Engine [horsePower=" + horsePower + ", fuelType=" + fuelType + "]";
-   }
-
+interface Authentication{
+    void login();
 }
 
-class Owner {
-   int ownerId;
-   String ownerName;
-
-   public Owner(int ownerId, String ownerName) {
-      this.ownerId = ownerId;
-      this.ownerName = ownerName;
-   }
-
-   @Override
-   public String toString() {
-      return "[ID=" + ownerId + ", Name=" + ownerName + "]";
-   }
+interface Attendance{
+    void markAttendance();
 }
 
-class Vehicle {
-   int vehicleId;
-   String brand;
-   int pricePerDay;
-   Engine engine;
-   Owner owner;
 
-   // Default constructor
-   public Vehicle() {
-      System.out.println("Default constructor");
+
+abstract class Employee {
+   int employeeId;
+   String name;
+   double basicSalary;
+
+   public Employee(int employeeId, String name, double basicSalary) {
+      this.employeeId = employeeId;
+      this.name = name;
+      this.basicSalary = basicSalary;
    }
 
-   // Parameterized constructor
-
-      public Vehicle(int vehicleId, String brand, int pricePerDay) {
-      this(vehicleId,brand,pricePerDay,null, null);
-   }
-
-   public Vehicle(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner) {
-      this.vehicleId = vehicleId;
-      this.brand = brand;
-      this.pricePerDay = pricePerDay;
-      this.engine = engine;
-      this.owner = owner;
-   }
-
-   public Vehicle(Vehicle other) {
-      this.vehicleId = other.vehicleId;
-      this.brand = other.brand;
-      this.pricePerDay = other.pricePerDay;
-      this.engine = new Engine(
-        other.engine.horsePower,
-        other.engine.fuelType );
-      this.owner = new Owner(
-        other.owner.ownerId,
-        other.owner.ownerName );
-   }
-
-   public int calculateRental(int days) {
-      return pricePerDay * days;
-   }
+   abstract double calculateBonus();
+   abstract double calculateTax();
 
    public String display() {
-      return "Vehicle [vehicleId=" + vehicleId + ", brand=" + brand + ", pricePerDay=" + pricePerDay + ", engine="
-            + engine
-            + ", owner=" + owner + "]";
+      return "Employee [employeeId=" + employeeId + ", name=" + name + ", basicSalary=" + basicSalary + "]";
+   }
+
+   public double annualSalary() {
+      return basicSalary * 12;
    }
 
    @Override
    public String toString() {
-      return "Vehicle [vehicleId=" + vehicleId + ", brand=" + brand + ", pricePerDay=" + pricePerDay + ", engine="
-            + engine
-            + ", owner=" + owner + "]";
+      return display();
    }
-
 }
 
-class Car extends Vehicle {
-   int numberOfDoors;
-   boolean automatic;
+class Developer extends Employee implements Authentication,Attendance {
+   String programmingLanguage;
 
-   public Car(int numberOfDoors, boolean automatic) {
-      this.numberOfDoors = numberOfDoors;
-      this.automatic = automatic;
-   }
-
-   public Car(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner, int numberOfDoors,
-         boolean automatic) {
-      super(vehicleId, brand, pricePerDay, engine, owner); // Calls Vehicle constructor
-      this.numberOfDoors = numberOfDoors;
-      this.automatic = automatic;
-   }
-
-   public Car(Vehicle other, int numberOfDoors, boolean automatic) {
-      super(other);
-      this.numberOfDoors = numberOfDoors;
-      this.automatic = automatic;
+   public Developer(int employeeId, String name, double basicSalary, String programmingLanguage) {
+      super(employeeId, name, basicSalary);
+      this.programmingLanguage = programmingLanguage;
    }
 
    @Override
-   public String toString() {
-      return "Car [ID=" + vehicleId + ", Brand=" + brand + ", Price/Day=" + pricePerDay + ", Doors=" + numberOfDoors
-            + ", Auto=" + automatic + ", Engine=" + engine + ", Owner=" + owner + "]";
-   }
-}
-
-class SportsCar extends Car {
-   int topSpeed;
-
-   // super
-   public SportsCar(int vehicleId, String brand, int pricePerDay, Engine engine, Owner owner, int numberOfDoors,
-         boolean automatic, int topSpeed) {
-      super(vehicleId, brand, pricePerDay, engine, owner, numberOfDoors, automatic);
-      this.topSpeed = topSpeed;
+   public double calculateBonus() {
+      return basicSalary * 0.15;
    }
 
-   // public SportsCar(int topSpeed) {
-   // this.topSpeed = topSpeed;
-   // }
+   public double calculateTax() {
+      return annualSalary() * 0.10;
+   }
 
    @Override
-   public String toString() {
-      return "SportsCar [ID=" + vehicleId + ", Brand=" + brand + ", Price/Day=" + pricePerDay + ", TopSpeed=" + topSpeed
-            + "km/h, Engine=" + engine + ", Owner=" + owner + "]";
+   public String display() {
+      return super.display() + ", Language=" + programmingLanguage;
+   }
+
+   @Override
+   public void markAttendance() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'markAttendance'");
+   }
+
+   @Override
+   public void login() {
+      // TODO Auto-generated method stub
+      throw new UnsupportedOperationException("Unimplemented method 'login'");
    }
 }
 
-class VehicleService {
-   private Vehicle[] store;
+class Tester extends Employee {
+   String automationTool;
+
+   public Tester(int employeeId, String name, double basicSalary, String automationTool) {
+      super(employeeId, name, basicSalary);
+      this.automationTool = automationTool;
+   }
+
+   @Override
+   double calculateBonus() {
+      return basicSalary * 0.10; // 10% Bonus
+   }
+
+   @Override
+   double calculateTax() {
+      return annualSalary() * 0.08; // 8% Tax
+   }
+
+   @Override
+   public String display() {
+      return super.display() + ", Tool=" + automationTool;
+   }
+}
+
+class Manager extends Employee {
+   int teamSize;
+
+   public Manager(int employeeId, String name, double basicSalary, int teamSize) {
+      super(employeeId, name, basicSalary);
+      this.teamSize = teamSize;
+   }
+
+   @Override
+   double calculateBonus() {
+      return basicSalary * 0.25; // 25% Bonus
+   }
+
+   @Override
+   double calculateTax() {
+      return annualSalary() * 0.15; // 15% Tax
+   }
+
+   @Override
+   public String display() {
+      return super.display() + ", Team Size=" + teamSize;
+   }
+}
+
+class EmployeeService {
+
+   private Employee[] employees;
    private int currentCount = 0;
 
-   public VehicleService(Vehicle[] store) {
-      this.store = store;
+   public EmployeeService(int capacity) {
+      this.employees = new Employee[capacity];
    }
 
-   public String addVehicle(Vehicle vehicle) {
-      if (currentCount >= store.length) {
-         return "Error: Storage capacity full!";
+   public String addEmployee(Employee e) {
+      if (currentCount >= employees.length) {
+         return "Error: Database is full!";
       }
-      store[currentCount] = vehicle;
+      employees[currentCount] = e;
       currentCount++;
-      return "Success: Added " + vehicle.getClass().getSimpleName() + " (" + vehicle.brand + ")";
+      return "Success: Added " + e.name;
    }
 
-   @Override
-   public String toString() {
-      return "VehicleService [store=" + Arrays.toString(store) + ", currentCount=" + currentCount + "]";
-   }
-
-   public void printVehicles() {
-      System.out.println("VehicleService [store=" + Arrays.toString(store) + ", currentCount=" + currentCount + "]");
-   }
-
-   public Vehicle findMostExpensive() {
-      int mostExpensive = 0;
-      Vehicle obj1 = null;
-      for (Vehicle prtstore : store) {
-         if (prtstore != null) {
-            if (prtstore.pricePerDay > mostExpensive) {
-               mostExpensive = prtstore.pricePerDay;
-               obj1 = prtstore;
-            }
+   public void printEmployees() {
+      System.out.println("\n--- All Employees ---");
+      for (Employee employee : employees) {
+         if(employee!=null){
+            System.out.println(employee.display());
          }
       }
-      System.out.println("Most Expensive Car : " + obj1);
-      return obj1;
    }
 
-   public Vehicle findCheapest() {
-      int minExpensive = Integer.MAX_VALUE;
-      Vehicle obj1 = null;
-      for (Vehicle prtstore : store) {
-         if (prtstore != null) {
-            if (prtstore.pricePerDay < minExpensive) {
-               minExpensive = prtstore.pricePerDay;
-               obj1 = prtstore;
-            }
-         }
-      }
-      System.out.println("Most Cheapest Car : " + obj1);
-      // Null-safe print statement in case the array was completely empty
-      if (obj1 != null) {
-         System.out.println("Cheapest Vehicle: " + obj1);
-      } else {
-         System.out.println("No vehicles found in storage.");
-      }
-      return obj1;
-   }
-
-   public int averageRentalPrice() {
+   public void highestSalary() {
       if (currentCount == 0)
-         return 0;
-      int totalPrice = 0;
-      for (Vehicle prtstore : store) {
-         if (prtstore != null) {
-            totalPrice += prtstore.pricePerDay;
+         return;
+      Employee highest = employees[0];
+      for (int i = 1; i < currentCount; i++) {
+         if (employees[i].basicSalary > highest.basicSalary) {
+            highest = employees[i];
          }
       }
-      return totalPrice / currentCount;
+      System.out.println("\nHighest Salary: " + highest.name + " (" + highest.basicSalary + ")");
    }
 
-   @SuppressWarnings("null")
-   public Vehicle[] searchByBrand(String Brand) {
-      Vehicle[] brandList = new Vehicle[store.length];
-      int i = 0;
-      for (Vehicle prtstore : store) {
-         if (prtstore != null) {
-            if (prtstore.brand.equalsIgnoreCase(Brand)) {
-               brandList[i] = prtstore;
-               i++;
-            }
+   public void searchByName(String name) {
+      System.out.println("\n--- Search Results for '" + name + "' ---");
+      boolean found = false;
+      for (int i = 0; i < currentCount; i++) {
+         if (employees[i].name.equalsIgnoreCase(name)) {
+            System.out.println(employees[i].display());
+            found = true;
          }
       }
-      return brandList;
+      if (!found)
+         System.out.println("No employee found with name: " + name);
    }
 
-   public Vehicle[] searchByOwner(String ownerName) {
-      Vehicle[] ownerMatches = new Vehicle[store.length];
-      int i = 0;
-      for (Vehicle prtstore : store) {
-         // Look inside the embedded Owner object safely
-         if (prtstore != null && prtstore.owner != null) {
-            if (prtstore.owner.ownerName.equalsIgnoreCase(ownerName)) {
-               ownerMatches[i] = prtstore;
-               i++;
-            }
+   public void calculateTotalBonus() {
+      double totalBonus = 0;
+      for (int i = 0; i < currentCount; i++) {
+         totalBonus += employees[i].calculateBonus(); // Polymorphism
+      }
+      System.out.println("\nTotal Bonus Paid: $" + totalBonus);
+   }
+
+   public void calculateTotalTax() {
+      double totalTax = 0;
+      for (int i = 0; i < currentCount; i++) {
+         totalTax += employees[i].calculateTax();
+      }
+      System.out.println("Total Tax Collected: $" + totalTax);
+   }
+
+   public void countDevelopers() {
+      int devCount = 0;
+      for (int i = 0; i < currentCount; i++) {
+         if (employees[i] instanceof Developer) { // Instanceof check
+            devCount++;
+            // Developer dev = (Developer) employees[i]; // Downcasting example
          }
       }
-      return ownerMatches;
+      System.out.println("\nTotal Developers: " + devCount);
    }
 
-
-    public int countAutomaticCars() {
-   int count = 0;
-   for (Vehicle prtstore : store) {
-      // 1. Check if the object is actually a Car (or a SportsCar subclass)
-      if (prtstore instanceof Car) {
-         // 2. Explicitly cast the generic Vehicle pointer down to a Car object
-         Car myCar = (Car) prtstore;
-         if (myCar.automatic) {
-            count++;
+   public void countManagers() {
+      int mgrCount = 0;
+      for (int i = 0; i < currentCount; i++) {
+         if (employees[i] instanceof Manager) {
+            mgrCount++;
          }
       }
+      System.out.println("Total Managers: " + mgrCount);
    }
-   return count;
 }
-}
 
-class Oopsme {
+/**
+ * Oopsme
+ */
+public class Oopsme {
    public static void main(String[] args) {
-      Vehicle[] vehicles = new Vehicle[10];
-      VehicleService service = new VehicleService(vehicles);
+       EmployeeService ser = new EmployeeService(10);
 
-      // vehicles[0] = new Vehicle(1122,"BMW",50000, horsePower, engine, Owner owner);
-      System.out.println(
-            service.addVehicle(new Vehicle(101, "BMW", 5000, new Engine(300, "Petrol"), new Owner(1, "Shehbaz"))));
-      System.out.println(
-            service.addVehicle(new Car(102, "Audi", 6000, new Engine(250, "Diesel"), new Owner(2, "Sonu"), 4, true)));
-      System.out.println(service.addVehicle(
-            new SportsCar(103, "Ferrari", 15000, new Engine(700, "Petrol"), new Owner(3, "Salman"), 2, false, 320)));
-      System.out.println(
-            service.addVehicle(new Vehicle(104, "BMW", 15000, new Engine(3000, "Petrol"), new Owner(1, "Amit Rao"))));
-      System.out.println(service
-            .addVehicle(new Vehicle(105, "BMW", 55000, new Engine(3000, "Petrol"), new Owner(1, "Shehbaz Khan"))));
+        // Instantiate concrete classes
+        Developer dev1 = new Developer(101, "Shehbaz", 15000, "Java");
+        Developer dev2 = new Developer(102, "Amit", 16000, "Python");
+        Tester test1 = new Tester(201, "Sonu", 12000, "Selenium");
+        Manager mgr1 = new Manager(301, "Minto", 50000, 13);
 
-      Vehicle ss = service.findMostExpensive();
-      System.out.println(ss);
-      int avgCost = service.averageRentalPrice();
-      System.out.println(avgCost);
+        // Add to service array
+        ser.addEmployee(dev1);
+        ser.addEmployee(dev2);
+        ser.addEmployee(test1);
+        ser.addEmployee(mgr1);
 
-      System.out.println("Search By Brand ");
-
-      Vehicle[] searchBrandList = service.searchByBrand("BMW");
-      // System.out.println(" OKK : " + searchBrandList);
-
-      for (Vehicle obj : searchBrandList) {
-         if (obj != null) {
-            System.out.println("Found match: " + obj);
-         }
-      }
-
-      System.out.println("\n--- Stored Vehicles Info ---");
-      for (Vehicle v : vehicles) {
-         if (v != null) {
-            System.out.println(v); // Polymorphism displays the correct customized string per child class
-         }
-      }
+        // Run Operations
+        ser.printEmployees();
+        ser.highestSalary();
+        ser.searchByName("Shehbaz");
+        ser.calculateTotalBonus();
+        ser.calculateTotalTax();
+        ser.countDevelopers();
+        ser.countManagers();
    }
+
 }

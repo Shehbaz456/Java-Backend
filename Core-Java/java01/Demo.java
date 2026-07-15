@@ -472,7 +472,8 @@
 //     // int i = (int) d;
 //     // System.out.println(i);
 
-//     A obj = (A) new B();  // upcasting.
+//     //A obj = (A) new B();  // upcasting.
+//     A obj = new B();  // upcasting.
 //     obj.show1();
 
 //     B obj1 = (B) obj;  // downcasting
